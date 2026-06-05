@@ -6,6 +6,10 @@
 
 기존 여행 플랫폼처럼 사용자가 직접 많은 정보를 검색하는 방식이 아니라, 회원가입 단계에서 성향을 먼저 진단하고 사용자에게 가장 적합한 여행지를 먼저 제안하는 것이 핵심 가치입니다.
 
+## MVP 서비스 범위
+
+MVP 단계에서는 대한민국 국내 여행만 지원합니다. 국내 관광지 정보는 한국관광공사 TourAPI 4.0 활용을 우선 고려하며, 해외 여행 추천은 국내 여행 플로우가 안정화된 이후 확장할 예정입니다.
+
 ## 기술 스택
 
 ### Frontend
@@ -74,7 +78,7 @@ AI Provider는 아직 확정되지 않았으며, 교체 가능한 서비스 구�
 관광지 데이터 조회 -> 이동시간 계산 -> 동선 정렬 -> 마이페이지 저장 및 수정
 ```
 
-AI 환각을 줄이기 위해 TourAPI 등 신뢰 가능한 실제 관광 데이터를 먼저 조회하고, AI에는 실제 데이터와 사용자 조건을 함께 전달합니다.
+AI 환각을 줄이기 위해 국내 관광 데이터는 TourAPI 등 신뢰 가능한 실제 데이터를 우선 조회하고, AI에는 실제 데이터와 사용자 조건을 함께 전달합니다.
 
 ## 팀원 역할
 
@@ -115,9 +119,23 @@ UNSPLASH_ACCESS_KEY=
 
 `.env` 파일은 GitHub에 올리지 않습니다.
 
-## API 명세 링크
+## Documentation
 
-- [API_SPEC.md](./API_SPEC.md)
+### Architecture
+
+- [DB Schema](./docs/architecture/DB_SCHEMA.md)
+- [API Specification](./docs/architecture/API_SPEC.md)
+
+### Design
+
+- [Design System](./docs/design/DESIGN_SYSTEM.md)
+- [Page Specification](./docs/design/PAGE_SPEC.md)
+
+### Project Management
+
+- [WBS](./docs/management/WBS.md)
+
+MVP 단계에서는 `users`, `user_preferences`, `destinations`, `trips`, `itineraries` 5개 핵심 테이블을 기준으로 구현합니다. 자세한 구조와 관계는 [DB Schema](./docs/architecture/DB_SCHEMA.md)를 참고합니다.
 
 ## 트러블 슈팅
 
